@@ -3,9 +3,11 @@
  * @return {number}
  */
 var missingNumber = function(nums) {
-    for(let i = 0;i <= nums.length;i++){
-        if(!nums.includes(i)){
-            return i;
-        }
+    const n = nums.length;
+    const sum = n * ((n + 1)/2);
+    let actualSum = 0;
+    for(let i = 0;i < nums.length;i++){
+        actualSum += nums[i];
     }
+    return sum - actualSum;
 };
