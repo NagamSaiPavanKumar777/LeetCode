@@ -3,11 +3,10 @@
  * @return {number}
  */
 var missingNumber = function(nums) {
-    const n = nums.length;
-    const sum = n * ((n + 1)/2);
-    let actualSum = 0;
-    for(let i = 0;i < nums.length;i++){
-        actualSum += nums[i];
+    const resSet = new Set(nums);
+    for(let i = 0;i <= nums.length;i++){
+        if(!resSet.has(i)){
+            return i;
+        }
     }
-    return sum - actualSum;
 };
